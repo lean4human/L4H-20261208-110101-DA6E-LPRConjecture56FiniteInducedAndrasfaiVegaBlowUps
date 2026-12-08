@@ -24,6 +24,30 @@
           "value": "猜想问在可能无限且具有性质 $\\mathcal{D}_4$ 的极大无三角形图中，每个有限顶点配置能否纳入一个适用 Andrásfai–Vega 有限分类的诱导子图。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper's finite-case remark supports the nonempty graph convention. The null graph would make both ambient hypotheses vacuous, and a singleton fails D4. Empty W is allowed, and every blow-up has positive size because the base is inhabited and the quotient is onto.",
+        "correspondence": {
+          "conclusion": "Some finite U contains W and induces a blow-up of an Andrásfai graph or a Vega graph.",
+          "correspondence": "Finite sets become finsets and inducing restricts original adjacency. A surjective quotient is equivalent to a partition into nonempty independent blow-up classes with precisely the required cross edges. The positional count and the two base definitions agree with the cited constructions.",
+          "definitions": "Definition 1.1 supplies D4, §1.1 defines the blow-up and Andrásfai graphs, and §4 with Figure 4.1 defines all four Vega variants.",
+          "hypotheses": "G is edge-maximal triangle-free on its fixed vertex type and satisfies D4. W is any finite vertex set.",
+          "reviewer": "site-review-oDF3Vu0fs4uVedax8rkrEY7VfKI4nMVnoK5qrgcf2-I",
+          "scope": "The graph can have any size in its vertex universe. Theorem 1.2 handles finite graphs, and Theorem 5.9 covers graphs on the naturals with a uniform strict asymptotic degree bound. Conjecture 5.7 concerns a uniform D-threshold.",
+          "source_statement": "Łuczak, Polcyn and Reiher, Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, §5.2, Conjecture 5.6, printed and PDF p. 39."
+        },
+        "dependencies": "The source is the pinned v1 preprint. The frozen Target.lean imports Mathlib.Combinatorics.SimpleGraph.Clique and was compiled independently with the pinned Lean and Mathlib revisions.",
+        "domains": "The target uses an arbitrary universe u for nonempty simple-graph vertex types and finite vertex subsets W and U.",
+        "evidence": {
+          "audit_sha256": "d187e7baeb6a9af95e65ee5badfc27e14f4822fd7af199d08d42732bd5550903",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06ede339540893c6e5e1abc8f0f5d2f50d4da8839b65f1e0ae3b2ef8988a1f29"
+        },
+        "nonvacuity": "K2 satisfies the hypotheses for every W. For an infinite example, a complete bipartite graph on two nonempty classes is maximal triangle-free and any sequence of length 3m places at least m+1 indices in one class.",
+        "preparer": "site-publication-d71a70237c291f1b4cc08b64009bee92024b02e8",
+        "reviewer": "site-review-oDF3Vu0fs4uVedax8rkrEY7VfKI4nMVnoK5qrgcf2-I",
+        "source_sha256": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f",
+        "target_digest": "b2606a9f055852c371f156dca5a9d13d7a6a935a95a47033713d5a88d77af9a7"
+      },
       "source": {
         "authors": [
           "Tomasz Łuczak",
@@ -36,7 +60,7 @@
         "revision": "d71a70237c291f1b4cc08b64009bee92024b02e8",
         "sha256": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2606a9f055852c371f156dca5a9d13d7a6a935a95a47033713d5a88d77af9a7"
     }
   }
