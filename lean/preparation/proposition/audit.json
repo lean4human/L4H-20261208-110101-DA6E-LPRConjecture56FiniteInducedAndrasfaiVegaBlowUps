@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper's finite-case assertion uses the customary nonempty graph domain. The null graph would satisfy the sequence and maximality hypotheses vacuously and has no positive blow-up. A singleton fails D4 on the constant sequence of length three.",
+      "clause": "maximal-triangle-free-domain",
+      "conclusion": "These are the ambient graphs for the universal extension statement.",
+      "definitions": "SimpleGraph gives symmetric irreflexive adjacency. CliqueFree 3 excludes triangles. The order on SimpleGraph is inclusion of adjacency on the fixed type.",
+      "dependencies": "arXiv:2406.10745v1 §5.2, Conjecture 5.6 and its finite-case remark, with Mathlib SimpleGraph and Maximal.",
+      "hypotheses": "Maximal includes triangle-freeness of G and excludes greater triangle-free graphs on the same type. A single admissible added edge would be a strict extension, and any strict extension contains at least one such edge.",
+      "nonvacuity": "The graph on two vertices with its lone edge is maximal triangle-free. For each sequence of length 3m, some side has at least m+1 positions and the opposite vertex sees them.",
+      "quantifiers": "Every nonempty vertex type in the target's universe and every simple graph on it are allowed. There is no cardinality bound.",
+      "scope_and_credit": "The ambient domain is the one used by Łuczak, Polcyn and Reiher in §5.2, covering finite and infinite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 0 is excluded. The endpoint m = 4 tests sequences of length 12 with at least five adjacent positions.",
+      "clause": "d4-neighbor-position-count",
+      "conclusion": "The selected y is adjacent at m+1 or more positions as required by Definition 1.1.",
+      "definitions": "Fin (3*m) identifies the 3m indices, and the filtered finset counts exactly those indices whose value is adjacent to y.",
+      "dependencies": "arXiv:2406.10745v1 Definition 1.1, p. 3, and Conjecture 5.6, p. 39.",
+      "hypotheses": "There is no injectivity requirement on the sequence and no finite-type requirement on the graph.",
+      "nonvacuity": "On K2 the opposite endpoint to the more frequent value witnesses the lower bound, including constant sequences.",
+      "quantifiers": "The target instantiates k = 4. For each m from 1 through 4 and every position-to-vertex function, a vertex y may depend on the whole sequence.",
+      "scope_and_credit": "The sequence definition and its use with k = 4 are due here to Łuczak, Polcyn and Reiher.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "W may be empty and U may equal W. For finite ambient G the paper takes U = V(G) by Theorem 1.2.",
+      "clause": "finite-induced-extension",
+      "conclusion": "U contains W and the induced graph is a blow-up of one of the two exact families.",
+      "definitions": "Finset V makes both sets finite subsets of V. SimpleGraph.induce restricts adjacency to the subtype of vertices belonging to U.",
+      "dependencies": "Conjecture 5.6 and the following paragraph on p. 39, plus the definition of induced graph.",
+      "hypotheses": "The ambient graph is maximal triangle-free and satisfies D4. W only needs to be finite.",
+      "nonvacuity": "Both families have nonempty bases and a blow-up map is surjective, so every witness U contains vertices even when W is empty.",
+      "quantifiers": "Every finite W has a finite U and a choice of base, with U and the base permitted to depend on W.",
+      "scope_and_credit": "The local extension is the authors' Conjecture 5.6. The following Conjecture 5.7 asks for a uniform D-threshold, and 5.6 would imply that assertion with threshold four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fibers can have one vertex. A fixed global blow-up of a finite base gives local witnesses by adding one representative of every fiber to W.",
+      "clause": "blow-up-fibers",
+      "conclusion": "Between different fibers all pairs are adjacent exactly when the base vertices are adjacent.",
+      "definitions": "Fibers partition the source graph, surjectivity ensures each fiber is inhabited, and the biconditional specifies the edges within and between all fibers.",
+      "dependencies": "arXiv:2406.10745v1 §1.1, p. 1, and the conclusion of Conjecture 5.6.",
+      "hypotheses": "Both source and base are simple graphs. Irreflexivity of the base makes each fiber independent.",
+      "nonvacuity": "The identity on a base graph gives singleton fibers. For finite U any surjective blow-up map has finite positive fiber sizes.",
+      "quantifiers": "One quotient map is chosen from induced vertices onto the base. Its adjacency condition runs over every pair.",
+      "scope_and_credit": "This is the blow-up definition used by the three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 1 this gives K2 and at i = 2 the five-vertex cycle. Diagonal differences are excluded by positivity.",
+      "clause": "andrasfai-base",
+      "conclusion": "The constructed base is the paper's graph Gamma_i.",
+      "definitions": "For labels in that range, a nonzero opposite cyclic difference replaces d by 3*i-1-d. This involution preserves the interval from i through 2*i-1, so the absolute-difference test is equivalent.",
+      "dependencies": "arXiv:2406.10745v1 §1.1, p. 1. The frozen definition uses Nat subtraction on the bounded representatives.",
+      "hypotheses": "The target requires i at least 1 and takes adjacency only on labels in the designated finite cyclic group.",
+      "nonvacuity": "All positive i give base vertices. The i = 1 edge joins the two labels 0 and 1.",
+      "quantifiers": "The Andrásfai alternative chooses a positive integer i, with vertices represented by Fin (3*i-1).",
+      "scope_and_credit": "The graphs come from Andrásfai, and the base alternative appears in Łuczak, Polcyn and Reiher's Conjecture 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 2, the full base has 13 vertices and the double deletion has 11. Each variant retains the hexagon.",
+      "clause": "vega-base",
+      "conclusion": "vegaFull gives the full graph and vega gives each of the four Upsilon_i variants.",
+      "definitions": "The inner graph is Gamma_i. Outer labels 0 through 7 are a,v,c,u,b,w,x,y. The first six form the ordered hexagon. The additional edges are xy, xa, xb, xc, yu, yv, yw. The red, green and blue interval classes attach to {a,u}, {b,v}, {c,w} respectively.",
+      "dependencies": "arXiv:2406.10745v1 §4, pp. 10–11, and Figure 4.1.",
+      "hypotheses": "The first flag deletes y and the second deletes inner vertex 2*i-1. Inducing on the retained vertices preserves all their edges.",
+      "nonvacuity": "The four flag choices include the full graph, either single deletion and the double deletion, all with positive order.",
+      "quantifiers": "The Vega alternative chooses i at least 2 and two independent Boolean deletion flags.",
+      "scope_and_credit": "The Vega templates and flags follow the authors' definitions for the family introduced by Brandt and Pisanski.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06ede339540893c6e5e1abc8f0f5d2f50d4da8839b65f1e0ae3b2ef8988a1f29",
+  "repository": "lean4human/L4H-20261208-110101-DA6E-LPRConjecture56FiniteInducedAndrasfaiVegaBlowUps",
+  "reviewer_operation": "site-review-oDF3Vu0fs4uVedax8rkrEY7VfKI4nMVnoK5qrgcf2-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, both published translations and the Lean bytes agree with Conjecture 5.6 in the pinned v1 source. The target keeps the arbitrary ambient graph, triangle-free maximality on a fixed carrier, every positional D4 test, every finite W, and a finite induced extension with a surjective blow-up map onto an exact allowed base. The explicitly nonempty carrier follows the paper's intended domain as witnessed by its finite-case assertion. The authors' finite result gives U equal to the entire vertex set. Their stronger asymptotic-degree result on the naturals gives local witnesses by restricting a global blow-up of a finite base. The general infinite case is the scope for which a complete proof or counterexample remains unverified. The nearby Conjectures 5.2, 5.3 and 5.7 and Question 5.4 have separate quantifiers or hypotheses.",
+  "source_digest": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f",
+  "target_id": "proposition"
+}
