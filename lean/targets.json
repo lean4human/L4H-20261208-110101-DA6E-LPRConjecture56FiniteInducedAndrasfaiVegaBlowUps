@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-110101-DA6E-LPRConjecture56FiniteInducedAndrasfaiVegaBlowUps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a maximal triangle-free graph with property $\\mathcal{D}_4$, and let $W\\subseteq V(G)$ be finite. Then there is a finite set $U$ with $W\\subseteq U\\subseteq V(G)$ such that the induced subgraph $G[U]$ is a blow-up of an Andrásfai graph or a Vega graph.",
+          "title": "Finite induced Andrásfai or Vega blow-ups in maximal triangle-free graphs (Łuczak–Polcyn–Reiher Conjecture 5.6)",
+          "value": "The conjecture asks whether the finite Andrásfai–Vega classification can be applied locally to every finite configuration in a possibly infinite maximal triangle-free graph with property $\\mathcal{D}_4$."
+        },
+        "zh": {
+          "statement": "设 $G$ 是具有性质 $\\mathcal{D}_4$ 的极大无三角形图，且 $W\\subseteq V(G)$ 是有限集。则存在有限集 $U$，满足 $W\\subseteq U\\subseteq V(G)$，使得诱导子图 $G[U]$ 是某个 Andrásfai 图或某个 Vega 图的吹胀。",
+          "title": "Łuczak–Polcyn–Reiher 猜想 5.6：极大无三角形图中的有限诱导 Andrásfai 或 Vega 吹胀",
+          "value": "猜想问在可能无限且具有性质 $\\mathcal{D}_4$ 的极大无三角形图中，每个有限顶点配置能否纳入一个适用 Andrásfai–Vega 有限分类的诱导子图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomasz Łuczak",
+          "Joanna Polcyn",
+          "Christian Reiher"
+        ],
+        "locator": "arXiv:2406.10745v1, §5.2 (Infinite graphs), Conjecture 5.6, printed and PDF p. 39.",
+        "path": "README.md",
+        "prior_credit": "Łuczak, Polcyn and Reiher posed the conjecture. Their Theorem 1.2 proves the finite case by taking U=V(G). The paragraph following Conjecture 5.6 also identifies the circular Andrásfai graph and their generalized Andrásfai and Vega graphs as positive examples.",
+        "revision": "d71a70237c291f1b4cc08b64009bee92024b02e8",
+        "sha256": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f"
+      },
+      "state": "preparing",
+      "target_digest": "b2606a9f055852c371f156dca5a9d13d7a6a935a95a47033713d5a88d77af9a7"
+    }
+  }
 }
