@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G$ is simple, undirected and has a nonempty vertex set, which may be finite or infinite. Maximality means that adding any missing edge on the same vertex set creates a triangle.",
+      "id": "maximal-triangle-free-domain",
+      "lean_fragment": "∀ (V : Type u) (_ : Nonempty V) (G : SimpleGraph V),\n    Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Property $\\mathcal{D}_4$ means that for each $m\\in\\{1,2,3,4\\}$ and each sequence $(x_1,\\ldots,x_{3m})$ of vertices, some vertex $y$ satisfies",
+      "id": "d4-neighbor-position-count",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → m ≤ k → ∀ x : Fin (3 * m) → V,\n    ∃ y : V, m + 1 ≤ (Finset.univ.filter fun j => G.Adj (x j) y).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then there is a finite set $U$ with $W\\subseteq U\\subseteq V(G)$ such that the induced subgraph $G[U]$ is a blow-up of an Andrásfai graph or a Vega graph.",
+      "id": "finite-induced-extension",
+      "lean_fragment": "∀ W : Finset V, ∃ U : Finset V, W ⊆ U ∧\n      ((∃ i : ℕ, 1 ≤ i ∧ LPR56.IsBlowUp (G.induce (U : Set V)) (LPR56.andrasfai i)) ∨\n       (∃ (i : ℕ) (deleteY deleteGreen : Bool), 2 ≤ i ∧\n         LPR56.IsBlowUp (G.induce (U : Set V)) (LPR56.vega i deleteY deleteGreen)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A blow-up replaces every vertex of the base by a nonempty independent set and has exactly the edges of the complete bipartite graphs between classes corresponding to base edges.",
+      "id": "blow-up-fibers",
+      "lean_fragment": "∃ q : V → B, Function.Surjective q ∧ ∀ v w, G.Adj v w ↔ H.Adj (q v) (q w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bases are the graphs $\\Gamma_i$ for $i\\ge 1$ from §1.1",
+      "id": "andrasfai-base",
+      "lean_fragment": "(i ≤ a - b ∧ a - b < 2 * i) ∨ (i ≤ b - a ∧ b - a < 2 * i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Upsilon_i^{\\mu\\nu}$ for $i\\ge 2$ and $\\mu,\\nu\\in\\{0,1\\}$ from §4.",
+      "id": "vega-base",
+      "lean_fragment": "{ v | match v with\n    | .inl t => deleteGreen = false ∨ t.val ≠ 2 * i - 1\n    | .inr a => deleteY = false ∨ a.val ≠ 7 }",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d71a70237c291f1b4cc08b64009bee92024b02e8",
+  "reading": {
+    "en": {
+      "contribution": "The target states the local extension property for every finite W in a possibly infinite maximal triangle-free graph with D4. It encodes the exact Andrásfai and Vega families and the induced edges on the extension.",
+      "credit": "Tomasz Łuczak, Joanna Polcyn and Christian Reiher posed Conjecture 5.6 in Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, 15 June 2024, §5.2, p. 39. The same authors prove the finite case via Theorem 1.2 and discuss the circular and generalized examples following the conjecture.",
+      "motivation": "Theorem 1.2 classifies the finite maximal triangle-free graphs with D4. Theorem 5.5 exhibits an infinite graph with every Dk that fails to be a blow-up of any finite graph. Conjecture 5.6 asks whether the finite classification still applies locally around each finite set.",
+      "statement": "Let $G$ be a maximal triangle-free graph with property $\\mathcal{D}_4$, and let $W\\subseteq V(G)$ be finite. Then there is a finite set $U$ with $W\\subseteq U\\subseteq V(G)$ such that the induced subgraph $G[U]$ is a blow-up of an Andrásfai graph or a Vega graph.",
+      "title": "Finite induced Andrásfai or Vega blow-ups in maximal triangle-free graphs (Łuczak–Polcyn–Reiher Conjecture 5.6)"
+    },
+    "zh": {
+      "contribution": "冻结目标保留了可能无限的极大无三角形图中的有限集扩张命题，并明确规定诱导边、Andrásfai 基图和 Vega 基图。",
+      "credit": "Tomasz Łuczak、Joanna Polcyn 和 Christian Reiher 在 2024 年 6 月 15 日的 arXiv:2406.10745v1 第 5.2 节第 39 页提出猜想 5.6。同一组作者由定理 1.2 得到有限情形，并在猜想后讨论了圆周及广义图的例子。",
+      "motivation": "定理 1.2 对满足 D4 的有限极大无三角形图给出分类。定理 5.5 给出一个满足所有 Dk 的无限图，它无法整体写成任何有限图的吹胀。猜想 5.6 询问有限分类能否在每个有限顶点集周围局部成立。",
+      "statement": "设 $G$ 是具有性质 $\\mathcal{D}_4$ 的极大无三角形图，且 $W\\subseteq V(G)$ 是有限集。则存在有限集 $U$，满足 $W\\subseteq U\\subseteq V(G)$，使得诱导子图 $G[U]$ 是某个 Andrásfai 图或某个 Vega 图的吹胀。",
+      "title": "Łuczak–Polcyn–Reiher 猜想 5.6：极大无三角形图中的有限诱导 Andrásfai 或 Vega 吹胀"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-110101-DA6E-LPRConjecture56FiniteInducedAndrasfaiVegaBlowUps",
+  "review_scope": {
+    "boundary_cases": "The paper's finite-case remark supports the nonempty graph convention. The null graph would make both ambient hypotheses vacuous, and a singleton fails D4. Empty W is allowed, and every blow-up has positive size because the base is inhabited and the quotient is onto.",
+    "correspondence": {
+      "conclusion": "Some finite U contains W and induces a blow-up of an Andrásfai graph or a Vega graph.",
+      "correspondence": "Finite sets become finsets and inducing restricts original adjacency. A surjective quotient is equivalent to a partition into nonempty independent blow-up classes with precisely the required cross edges. The positional count and the two base definitions agree with the cited constructions.",
+      "definitions": "Definition 1.1 supplies D4, §1.1 defines the blow-up and Andrásfai graphs, and §4 with Figure 4.1 defines all four Vega variants.",
+      "hypotheses": "G is edge-maximal triangle-free on its fixed vertex type and satisfies D4. W is any finite vertex set.",
+      "reviewer": "site-review-oDF3Vu0fs4uVedax8rkrEY7VfKI4nMVnoK5qrgcf2-I",
+      "scope": "The graph can have any size in its vertex universe. Theorem 1.2 handles finite graphs, and Theorem 5.9 covers graphs on the naturals with a uniform strict asymptotic degree bound. Conjecture 5.7 concerns a uniform D-threshold.",
+      "source_statement": "Łuczak, Polcyn and Reiher, Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, §5.2, Conjecture 5.6, printed and PDF p. 39."
+    },
+    "dependencies": "The source is the pinned v1 preprint. The frozen Target.lean imports Mathlib.Combinatorics.SimpleGraph.Clique and was compiled independently with the pinned Lean and Mathlib revisions.",
+    "domains": "The target uses an arbitrary universe u for nonempty simple-graph vertex types and finite vertex subsets W and U.",
+    "nonvacuity": "K2 satisfies the hypotheses for every W. For an infinite example, a complete bipartite graph on two nonempty classes is maximal triangle-free and any sequence of length 3m places at least m+1 indices in one class.",
+    "preparer": "site-publication-d71a70237c291f1b4cc08b64009bee92024b02e8",
+    "reviewer": "site-review-oDF3Vu0fs4uVedax8rkrEY7VfKI4nMVnoK5qrgcf2-I",
+    "source_sha256": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f",
+    "target_digest": "b2606a9f055852c371f156dca5a9d13d7a6a935a95a47033713d5a88d77af9a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomasz Łuczak",
+      "Joanna Polcyn",
+      "Christian Reiher"
+    ],
+    "locator": "arXiv:2406.10745v1, §5.2 (Infinite graphs), Conjecture 5.6, printed and PDF p. 39.",
+    "path": "README.md",
+    "prior_credit": "Łuczak, Polcyn and Reiher posed the conjecture. Their Theorem 1.2 proves the finite case by taking U=V(G). The paragraph following Conjecture 5.6 also identifies the circular Andrásfai graph and their generalized Andrásfai and Vega graphs as positive examples.",
+    "revision": "d71a70237c291f1b4cc08b64009bee92024b02e8",
+    "sha256": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f"
+  },
+  "source_digest": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f",
+  "sources": {
+    "README.md": {
+      "sha256": "454189bcef2ada2cebd8234a9e33e675ecd569fbcc153374b68ec644c5b06c7f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\n\nuniverse u\n\n/-- Definition 1.1. The finite set being counted consists of sequence positions. -/\ndef LPR56.HasD {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop := by\n  classical\n  exact ∀ m : ℕ, 1 ≤ m → m ≤ k → ∀ x : Fin (3 * m) → V,\n    ∃ y : V, m + 1 ≤ (Finset.univ.filter fun j => G.Adj (x j) y).card\n\n/-- A surjective map preserving and reflecting adjacency specifies a blow-up\nwith a nonempty independent class over each vertex of the base. -/\ndef LPR56.IsBlowUp {V B : Type*} (G : SimpleGraph V) (H : SimpleGraph B) : Prop :=\n  ∃ q : V → B, Function.Surjective q ∧ ∀ v w, G.Adj v w ↔ H.Adj (q v) (q w)\n\n/-- On labels from 0 to 3i−2 the cyclic difference criterion of §1.1 is\nequivalent to the absolute difference lying between i and 2i−1. -/\ndef LPR56.andrasfaiEdge (i a b : ℕ) : Prop :=\n  (i ≤ a - b ∧ a - b < 2 * i) ∨ (i ≤ b - a ∧ b - a < 2 * i)\n\n/-- The Andrásfai graph Γᵢ for i ≥ 1. -/\ndef LPR56.andrasfai (i : ℕ) : SimpleGraph (Fin (3 * i - 1)) where\n  Adj a b := andrasfaiEdge i a.val b.val\n  symm := ⟨fun _ _ h => Or.symm h⟩\n  loopless := ⟨by\n    intro a\n    simp only [andrasfaiEdge, Nat.sub_self]\n    omega⟩\n\n/-- The outer labels 0,…,7 are a,v,c,u,b,w,x,y in that order. -/\ndef LPR56.outerForward (a b : ℕ) : Prop :=\n  (a < 6 ∧ b < 6 ∧ b = (a + 1) % 6) ∨\n  (a = 6 ∧ (b = 0 ∨ b = 2 ∨ b = 4 ∨ b = 7)) ∨\n  (a = 7 ∧ (b = 1 ∨ b = 3 ∨ b = 5))\n\n/-- The red, green and blue inner classes attach to {a,u}, {b,v} and {c,w}. -/\ndef LPR56.attachment (i inner outer : ℕ) : Prop :=\n  (inner < i ∧ (outer = 0 ∨ outer = 3)) ∨\n  (i ≤ inner ∧ inner < 2 * i ∧ (outer = 4 ∨ outer = 1)) ∨\n  (2 * i ≤ inner ∧ (outer = 2 ∨ outer = 5))\n\n/-- The full Vega graph Υᵢ⁰⁰ from §4 for i ≥ 2. -/\ndef LPR56.vegaFull (i : ℕ) : SimpleGraph (Fin (3 * i - 1) ⊕ Fin 8) where\n  Adj a b :=\n    match a, b with\n    | .inl a, .inl b => (andrasfai i).Adj a b\n    | .inl t, .inr a | .inr a, .inl t => attachment i t.val a.val\n    | .inr a, .inr b => outerForward a.val b.val ∨ outerForward b.val a.val\n  symm := ⟨by\n    intro a b h\n    cases a <;> cases b\n    · exact (andrasfai i).adj_symm h\n    · exact h\n    · exact h\n    · exact Or.symm h⟩\n  loopless := ⟨by\n    rintro (a | a)\n    · exact (andrasfai i).irrefl\n    · change ¬ (outerForward a.val a.val ∨ outerForward a.val a.val)\n      unfold outerForward\n      omega⟩\n\n/-- Vertices of Υᵢ^{μν}. A true flag denotes deletion of the indicated vertex. -/\ndef LPR56.vegaVertices (i : ℕ) (deleteY deleteGreen : Bool) :\n    Set (Fin (3 * i - 1) ⊕ Fin 8) :=\n  { v | match v with\n    | .inl t => deleteGreen = false ∨ t.val ≠ 2 * i - 1\n    | .inr a => deleteY = false ∨ a.val ≠ 7 }\n\ndef LPR56.vega (i : ℕ) (deleteY deleteGreen : Bool) :\n    SimpleGraph (vegaVertices i deleteY deleteGreen) :=\n  (vegaFull i).induce (vegaVertices i deleteY deleteGreen)\n\n/-- Łuczak–Polcyn–Reiher, arXiv:2406.10745v1, §5.2, Conjecture 5.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) (_ : Nonempty V) (G : SimpleGraph V),\n    Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G →\n    LPR56.HasD G 4 →\n    ∀ W : Finset V, ∃ U : Finset V, W ⊆ U ∧\n      ((∃ i : ℕ, 1 ≤ i ∧ LPR56.IsBlowUp (G.induce (U : Set V)) (LPR56.andrasfai i)) ∨\n       (∃ (i : ℕ) (deleteY deleteGreen : Bool), 2 ≤ i ∧\n         LPR56.IsBlowUp (G.induce (U : Set V)) (LPR56.vega i deleteY deleteGreen)))\n",
+    "state": "preparing",
+    "target_digest": "b2606a9f055852c371f156dca5a9d13d7a6a935a95a47033713d5a88d77af9a7"
+  },
+  "target_id": "proposition"
+}
